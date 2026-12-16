@@ -21,7 +21,11 @@
   org.xerial.snappy/snappy-java {:mvn/version "1.1.10.12"},
   ;; CVE pin over Confluent 8.4.1 (guava CVE-2026-102554). Confluent
   ;; 8.4.x branch has this version. Remove at the next Confluent 8.4 patch.
-  com.google.guava/guava {:mvn/version "33.7.2-jre"}},
+  com.google.guava/guava {:mvn/version "33.7.2-jre"},
+  ;; CVE pin over everit-json-schema 1.14.6 via Confluent 8.4.1 (org.json
+  ;; CVE-2026-59171, fixed in 20260719). Neither upstream pins it yet.
+  ;; Remove when Confluent or everit ships org.json >= 20260719.
+  org.json/json {:mvn/version "20261213"}},
  :mvn/repos
  {"central" {:url "https://repo1.maven.org/maven2/"},
   "clojars" {:url "https://repo.clojars.org/"},
@@ -34,10 +38,10 @@
   :dev
   {:extra-paths ["dev" "test/resources"],
    :extra-deps
-   {org.clojure/clojure {:mvn/version "1.12.7"},
+   {org.clojure/clojure {:mvn/version "1.12.8"},
     io.aviso/logging {:mvn/version "1.0"},
     ch.qos.logback/logback-classic {:mvn/version "1.6.8"},
-    aleph/aleph {:mvn/version "0.9.11"}}},
+    aleph/aleph {:mvn/version "0.9.13"}}},
 
   ;; Run the test suite: clojure -M:test
   ;; test-runner AOT-compiles the gen-class serdes (previously handled by
@@ -45,14 +49,14 @@
   :test
   {:extra-paths ["test" "test/resources" "dev"],
    :extra-deps
-   {org.clojure/clojure {:mvn/version "1.12.7"},
+   {org.clojure/clojure {:mvn/version "1.12.8"},
     org.clojure/test.check {:mvn/version "1.1.3"},
     org.apache.kafka/kafka_2.13 {:mvn/version "4.4.0"},
     org.apache.kafka/kafka-clients$test-fixtures {:mvn/version "4.4.0"},
     org.apache.kafka/kafka-tools {:mvn/version "4.4.0"},
     io.aviso/logging {:mvn/version "1.0"},
     ch.qos.logback/logback-classic {:mvn/version "1.6.8"},
-    aleph/aleph {:mvn/version "0.9.11"},
+    aleph/aleph {:mvn/version "0.9.13"},
     lambdaisland/kaocha {:mvn/version "1.91.1392"},
     lambdaisland/kaocha-cloverage {:mvn/version "1.1.89"},
     lambdaisland/kaocha-junit-xml {:mvn/version "1.17.101"}},
@@ -60,7 +64,7 @@
 
   ;; Lint: clojure -M:clj-kondo --lint src test
   :clj-kondo
-  {:extra-deps {clj-kondo/clj-kondo {:mvn/version "2026.10.26"}},
+  {:extra-deps {clj-kondo/clj-kondo {:mvn/version "2026.12.07"}},
    :main-opts ["-m" "clj-kondo.main"]},
 
   ;; Check for outdated dependencies: clojure -M:outdated
