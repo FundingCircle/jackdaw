@@ -1,6 +1,8 @@
 # Changelog
 
-### [0.10.2] - [Unreleased]
+### [0.10.2] - [2026-12-16]
+- Pin `org.apache.commons/commons-lang3` 3.18.0 for the Dependabot alert on versions below 3.18.0. `tools.deps` already loaded 3.18.0 through `avro`, but the Maven pom graph resolved 3.14.0 through `commons-compress` 1.26.1 (`kafka-avro-serializer`). Remove the pin once that path ships 3.18.0 or later. [#401](https://github.com/FundingCircle/jackdaw/pull/401)
+- Submit the `deps.edn` dependencies to the GitHub dependency graph on pushes to `master`, so Dependabot can raise vulnerability alerts for them. CI only; no change to the published jar. [#400](https://github.com/FundingCircle/jackdaw/pull/400)
 - Pin `org.json/json` 20261213 to clear CVE-2026-59171 (unbounded numeric parsing in `JSONTokener`). Confluent 8.4.1 pulls in 20250107 via `everit-json-schema` 1.14.6 for the JSON Schema serde; neither upstream has bumped it yet. Remove the pin once one does.
 - Dev/test bumps: `clojure` 1.12.8, `aleph` 0.9.13, `clj-kondo` 2026.12.07. Examples updated to match.
 
