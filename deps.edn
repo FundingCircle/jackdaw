@@ -25,7 +25,12 @@
   ;; CVE pin over everit-json-schema 1.14.6 via Confluent 8.4.1 (org.json
   ;; CVE-2026-59171, fixed in 20260719). Neither upstream pins it yet.
   ;; Remove when Confluent or everit ships org.json >= 20260719.
-  org.json/json {:mvn/version "20261213"}},
+  org.json/json {:mvn/version "20261213"},
+  ;; Pin for the Dependabot alert on commons-lang3 < 3.18.0. tools.deps
+  ;; already loads 3.18.0 (via avro). Maven resolves the pom graph nearest-wins
+  ;; and picks 3.14.0 through commons-compress 1.26.1 (kafka-avro-serializer).
+  ;; Remove when that path ships commons-lang3 >= 3.18.0.
+  org.apache.commons/commons-lang3 {:mvn/version "3.18.0"}},
  :mvn/repos
  {"central" {:url "https://repo1.maven.org/maven2/"},
   "clojars" {:url "https://repo.clojars.org/"},
