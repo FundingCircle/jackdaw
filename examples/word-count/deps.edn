@@ -3,7 +3,7 @@
 
  :deps
  {fundingcircle/jackdaw {:local/root "../.."}
-  org.clojure/clojure {:mvn/version "1.12.7"}
+  org.clojure/clojure {:mvn/version "1.12.8"}
   org.clojure/tools.logging {:mvn/version "0.4.1"}
   org.apache.kafka/kafka-clients {:mvn/version "4.4.0"}
   org.apache.kafka/kafka-streams {:mvn/version "4.4.0"}
@@ -24,7 +24,7 @@
                                            :sha "028a6d41ac9ac5d5c405dfc38e4da6b4cc1255d5"}
                 ;; jackdaw's test-machine (rest-proxy transport) needs aleph,
                 ;; which is a dev-only dep of jackdaw and not pulled via :local/root.
-                aleph/aleph {:mvn/version "0.9.11"}}
+                aleph/aleph {:mvn/version "0.9.13"}}
    :main-opts ["-m" "test-runner"]}}
 
  :mvn/repos
