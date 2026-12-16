@@ -1,0 +1,52 @@
+# Dependabot does not read deps.edn. This job submits the top-level :deps to
+# GitHub's dependency graph, which Dependabot raises alerts from.
+#
+# Only top-level :deps are reported. Alias-only deps and git deps are left out.
+# Maven resolves conflicts nearest-wins, tools.deps picks the newest, so a
+# transitive version in the graph can differ from the one jackdaw loads.
+name: Dependency Submission
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: dependency-submission-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  submit-dependencies:
+    name: Submit dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: corretto
+          java-version: '21'
+
+      - name: Set up the Clojure CLI
+        uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74 # 13.7.0
+        with:
+          cli: latest
+
+      # No dependency cache: a poisoned cache entry could run with a token
+      # that can write to the repository.
+
+      - name: Generate pom.xml
+        run: clojure -X:deps mvn-pom
+
+      - name: Submit dependency snapshot
+        uses: advanced-security/maven-dependency-submission-action@a64327a7329c9939cf675e458452febe1894a70c # v6.0.1
+        with:
+          directory: ${{ github.workspace }}
+          correlator: clojure-dependency-submission .
